@@ -1,0 +1,20 @@
+# dependensi
+node_modules/
+
+# output build
+dist/
+dist-electron/
+release/
+
+# aset inferensi lokal : hasil salin paket pinned + unduhan model resmi
+
+
+# artefak verifikasi sementara
+coverage/
+tests/**/__output__/
+*.tsbuildinfo
+
+# log dan berkas os
+*.log
+npm-debug.log*
+.DS_Store

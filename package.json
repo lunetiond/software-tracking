@@ -1,0 +1,55 @@
+{
+    "name": "software-tracker",
+    "productName": "software-tracker",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "offline desktop hand tracker : five fingertip link lines and a projected 3d atom",
+    "main": "dist-electron/main.cjs",
+    "engines": {
+        "node": ">=22.12.0"
+    },
+    "scripts": {
+        "setup:assets": "node scripts/setup-assets.mjs",
+        "verify": "node scripts/verify.mjs",
+        "build": "node scripts/build.mjs",
+        "start": "electron .",
+        "preview:browser": "vite preview",
+        "preview:dist": "node scripts/serve-verify.mjs",
+        "package:win": "npm run setup:assets && npm run build && electron-builder --win"
+    },
+    "dependencies": {
+        "@mediapipe/tasks-vision": "1.3.0",
+        "three": "0.187.0"
+    },
+    "devDependencies": {
+        "@types/node": "24.10.0",
+        "@types/three": "0.187.0",
+        "electron": "45.6.1",
+        "electron-builder": "^26.18.0",
+        "typescript": "6.0.3",
+        "vite": "8.4.1"
+    },
+    "allowScripts": {
+        "electron-winstaller@5.4.0": true
+    },
+    "build": {
+        "appId": "com.local.software-tracker",
+        "productName": "software-tracker",
+        "directories": {
+            "output": "release"
+        },
+        "files": [
+            "dist/**/*",
+            "dist-electron/**/*",
+            "public/mediapipe/**/*",
+            "package.json"
+        ],
+        "win": {
+            "target": [
+                "nsis",
+                "portable"
+            ]
+        }
+    }
+}

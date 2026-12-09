@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": "hand_landmarker.task",
+  "url": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+  "downloadedAt": "2026-12-06T17:51:13.549Z",
+  "bytes": 7819105,
+  "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+  "contentType": "application/octet-stream",
+  "timeoutMs": 60000,
+  "maxBytes": 67108864,
+  "note": "hash unduhan lokal, bukan checksum upstream terverifikasi"
+}

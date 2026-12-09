@@ -1,0 +1,186 @@
+{
+    "schema": 1,
+    "note": "kasus sanitasi deterministik untuk src/state/config.ts. nilai harapan hanya memuat properti yang diperiksa.",
+    "neonPalette": [
+        "#ff2a6d",
+        "#05d9e8",
+        "#00ff9f",
+        "#b829ea",
+        "#ffd300"
+    ],
+    "cases": [
+        {
+            "name": "nilai di luar rentang dijepit",
+            "input": {
+                "visual": {
+                    "lineWidthPx": 99,
+                    "glowPercent": -20
+                },
+                "gesture": {
+                    "atomScale": 9,
+                    "verticalToleranceDeg": 2
+                }
+            },
+            "expect": {
+                "visual": {
+                    "lineWidthPx": 8,
+                    "glowPercent": 0
+                },
+                "gesture": {
+                    "atomScale": 2,
+                    "verticalToleranceDeg": 10
+                }
+            }
+        },
+        {
+            "name": "nilai desimal di-snap ke langkah",
+            "input": {
+                "visual": {
+                    "lineWidthPx": 3.3,
+                    "glowPercent": 33.6
+                },
+                "gesture": {
+                    "atomScale": 1.24
+                }
+            },
+            "expect": {
+                "visual": {
+                    "lineWidthPx": 3.5,
+                    "glowPercent": 34
+                },
+                "gesture": {
+                    "atomScale": 1.2
+                }
+            }
+        },
+        {
+            "name": "enum dan boolean tidak sah kembali ke default",
+            "input": {
+                "visual": {
+                    "fpsTarget": 120,
+                    "dimMode": "black",
+                    "mirror": "yes",
+                    "showFingertipNodes": 0
+                }
+            },
+            "expect": {
+                "visual": {
+                    "fpsTarget": 60,
+                    "dimMode": "normal",
+                    "mirror": true,
+                    "showFingertipNodes": true
+                }
+            }
+        },
+        {
+            "name": "palet kustom sah dipertahankan",
+            "input": {
+                "visual": {
+                    "paletteId": "custom",
+                    "palette": [
+                        "#112233",
+                        "#223344",
+                        "#334455",
+                        "#445566",
+                        "#556677"
+                    ]
+                }
+            },
+            "expect": {
+                "visual": {
+                    "paletteId": "custom",
+                    "palette": [
+                        "#112233",
+                        "#223344",
+                        "#334455",
+                        "#445566",
+                        "#556677"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "palet kustom tidak sah kembali ke cyber neon",
+            "input": {
+                "visual": {
+                    "paletteId": "custom",
+                    "palette": [
+                        "#112233",
+                        "bad",
+                        "#334455",
+                        "#445566",
+                        "#556677"
+                    ]
+                }
+            },
+            "expect": {
+                "visual": {
+                    "paletteId": "cyber-neon",
+                    "palette": [
+                        "#ff2a6d",
+                        "#05d9e8",
+                        "#00ff9f",
+                        "#b829ea",
+                        "#ffd300"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "preset tak dikenal kembali ke cyber neon",
+            "input": {
+                "visual": {
+                    "paletteId": "neon-x"
+                }
+            },
+            "expect": {
+                "visual": {
+                    "paletteId": "cyber-neon",
+                    "palette": [
+                        "#ff2a6d",
+                        "#05d9e8",
+                        "#00ff9f",
+                        "#b829ea",
+                        "#ffd300"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "nilai bukan angka dan bukan boolean diabaikan",
+            "input": {
+                "visual": {
+                    "lineWidthPx": null,
+                    "glowPercent": "80"
+                },
+                "gesture": {
+                    "atomScale": true
+                }
+            },
+            "expect": {
+                "visual": {
+                    "lineWidthPx": 2,
+                    "glowPercent": 75
+                },
+                "gesture": {
+                    "atomScale": 1
+                }
+            }
+        },
+        {
+            "name": "badan bukan objek memakai default",
+            "input": null,
+            "expect": {
+                "visual": {
+                    "lineWidthPx": 2,
+                    "mirror": true,
+                    "paletteId": "cyber-neon"
+                },
+                "gesture": {
+                    "verticalToleranceDeg": 25,
+                    "atomScale": 1
+                }
+            }
+        }
+    ]
+}

@@ -1,6 +1,6 @@
 # software-tracker
 
-a desktop hand-tracking application for windows that transforms real-time webcam gestures into interactive visual lines and geometric projections. everything runs locally on your computer with no server, no account, and no internet connection.
+a desktop hand tracking application for windows that transforms real time webcam gestures into interactive visual lines and geometric projections. everything runs locally on your computer with no server, no account, and no internet connection.
 
 ---
 
